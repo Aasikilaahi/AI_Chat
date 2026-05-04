@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn | Professional Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-graduation-cap"></i> {{ settings.site_name }}
+            </div>
+
+            <nav>
+                <a href="/admin" class="sidebar-link active">
+                    <i class="fas fa-user-circle"></i> Admin Dashboard
+                </a>
+                <a href="/train" class="sidebar-link">
+                    <i class="fas fa-brain"></i> Knowledge Hub
+                </a>
+                <a href="/" class="sidebar-link">
+                    <i class="fas fa-comment-dots"></i> View Live Chat
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div>
+                    <h1><i class="fas fa-pulse fa-chart-line"></i> User Activity Profile</h1>
+                    <p style="color: #94a3b8;">Monitoring real-time interactions and system growth</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="user-profile"
+                        style="display: flex; align-items: center; gap: 15px; background: var(--glass); padding: 10px 20px; border-radius: 50px; border: 1px solid var(--glass-border);">
+                        <div class="avatar" style="width: 35px; height: 35px; font-size: 1rem;">👤</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">{{ session.admin_user }}</div>
+                            <div style="font-size: 0.75rem; color: var(--accent);">Admin Online</div>
+                        </div>
+                    </div>
+                    <a href="/admin/logout" class="btn-icon"
+                        style="background: rgba(239, 68, 68, 0.1); color: #ef4444; text-decoration: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;"
+                        title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </header>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div
+                style="padding: 15px; border-radius: 12px; margin-bottom: 25px; background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.2); color: #86efac; text-align: center;">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(99, 102, 241, 0.2); color: #6366f1;">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Course Assets</h4>
+                        <span>{{ stats.courses }}</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>AI Intelligence</h4>
+                        <span>{{ stats.learned }} Facts</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(236, 72, 153, 0.2); color: #ec4899;">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Voice/Img Logs</h4>
+                        <span>{{ stats.multimedia }}</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>User Inquiries</h4>
+                        <span>{{ stats.inquiries }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-content"
+                style="display: grid; grid-template-columns: 1fr 350px; gap: 30px; margin-bottom: 30px;">
+                <!-- Courses Table -->
+                <div class="admin-card">
+                    <h2><i class="fas fa-list"></i> Course Inventory</h2>
+                    <div class="scroll-area">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Duration</th>
+                                    <th>Fee</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for course in courses %}
+                                <tr>
+                                    <td style="font-weight: 600;">{{ course[1] }}</td>
+                                    <td><span class="badge"
+                                            style="background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 6px;">{{
+                                            course[2] }}</span></td>
+                                    <td style="color: #10b981; font-weight: 700;">{{ course[3] }}</td>
+                                    <td>
+                                        <a href="/delete_course/{{ course[0] }}" class="btn-icon"
+                                            style="background: rgba(239, 68, 68, 0.1); color: #ef4444; text-decoration: none;"
+                                            onclick="return confirm('Delete course?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Course Form -->
+                <div class="admin-card">
+                    <h2><i class="fas fa-plus-circle"></i> Add Course</h2>
+                    <form action="/add_course" method="POST" class="admin-form"
+                        style="display: flex; flex-direction: column; gap: 12px;">
+                        <input type="text" name="course_name" placeholder="Course Name" required>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" name="duration" placeholder="Duration" style="flex: 1;" required>
+                            <input type="text" name="fee" placeholder="Fee" style="flex: 1;" required>
+                        </div>
+                        <input type="text" name="entry_requirement" placeholder="Requirement" required>
+                        <textarea name="career_path" placeholder="Career Path" rows="2" required></textarea>
+                        <textarea name="subjects" placeholder="Subjects (e.g. Maths, Science, History...)" rows="3" required></textarea>
+                        <button type="submit" style="background: var(--primary);">Deploy Course</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Search Insights (Chat History Redesigned) -->
+            <div class="admin-card">
+                <h2><i class="fas fa-search"></i> User Search Insights</h2>
+                <div class="scroll-area">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>User Intent</th>
+                                <th>AI Response Snippet</th>
+                                <th>Timestamp</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for entry in history %}
+                            <tr>
+                                <td>
+                                    {% if entry[0] == 'user' %}
+                                    <span style="font-weight: 600; color: #fff;">{{ entry[1]|truncate(80) }}</span>
+                                    {% else %}
+                                    <span style="color: #94a3b8; font-style: italic;">Response below</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if entry[0] == 'bot' %}
+                                    <span style="font-size: 0.85rem; color: #94a3b8;">{{
+                                        entry[1]|striptags|truncate(100) }}</span>
+                                    {% else %}
+                                    <span style="color: #6366f1; font-size: 0.8rem;">Query Sent</span>
+                                    {% endif %}
+                                </td>
+                                <td style="font-size: 0.8rem; color: #64748b;">{{ entry[2] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Learning & Multimedia Section -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <!-- Multimedia Logs -->
+                <div class="admin-card">
+                    <h2><i class="fas fa-photo-video"></i> Multimedia Logs</h2>
+                    <div class="scroll-area">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for log in multimedia %}
+                                <tr>
+                                    <td>
+                                        {% if log[1] == 'image' %}
+                                        <span class="badge"
+                                            style="background: rgba(99, 102, 241, 0.2); color: #6366f1;"><i
+                                                class="fas fa-image"></i> Img</span>
+                                        {% else %}
+                                        <span class="badge"
+                                            style="background: rgba(236, 72, 153, 0.2); color: #ec4899;"><i
+                                                class="fas fa-microphone"></i> Mic</span>
+                                        {% endif %}
+                                    </td>
+                                    <td style="font-size: 0.85rem; color: #94a3b8;">"{{ log[3]|truncate(50) }}"</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Newly Learned Facts -->
+                <div class="admin-card">
+                    <h2><i class="fas fa-brain"></i> AI Learning Timeline</h2>
+                    <div class="scroll-area">
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            {% for log in multimedia if log[1] == 'learned' or True %} {# Simulation of learning
+                            timeline #}
+                            <div
+                                style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 12px; border-left: 3px solid var(--accent);">
+                                <div
+                                    style="font-size: 0.75rem; color: var(--accent); font-weight: 700; margin-bottom: 5px;">
+                                    NEW KNOWLEDGE ACQUIRED</div>
+                                <div style="font-size: 0.9rem; color: #fff;">{{ log[3]|truncate(100) }}</div>
+                                <div style="font-size: 0.7rem; color: #94a3b8; margin-top: 5px;">Source: {{
+                                    log[2]|truncate(30) }}</div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        if (performance.navigation.type === 1) {
+            window.location.href = "/admin/logout";
+        }
+    </script>
+</body>
+
+</html>

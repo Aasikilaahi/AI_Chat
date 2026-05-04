@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn | AI Training Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-graduation-cap"></i> {{ settings.site_name }}
+            </div>
+
+            <nav>
+                <a href="/admin" class="sidebar-link">
+                    <i class="fas fa-user-circle"></i>Admin Dashboard
+                </a>
+                <a href="/train" class="sidebar-link active">
+                    <i class="fas fa-brain"></i> Knowledge Hub
+                </a>
+                <a href="/" class="sidebar-link">
+                    <i class="fas fa-comment-dots"></i> View Live Chat
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div>
+                    <h1>AI Training Center</h1>
+                    <p style="color: #94a3b8;">Refine and improve your assistant's intelligence</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <div class="user-profile"
+                        style="display: flex; align-items: center; gap: 15px; background: var(--glass); padding: 10px 20px; border-radius: 50px; border: 1px solid var(--glass-border);">
+                        <div class="avatar" style="width: 35px; height: 35px; font-size: 1rem;">👤</div>
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">{{ session.admin_user }}</div>
+                            <div style="font-size: 0.75rem; color: var(--accent);">Admin Online</div>
+                        </div>
+                    </div>
+                    <a href="/admin/logout" class="btn-icon"
+                        style="background: rgba(239, 68, 68, 0.1); color: #ef4444; text-decoration: none; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;"
+                        title="Logout">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </a>
+                </div>
+            </header>
+
+            <div class="grid-content" style="display: grid; grid-template-columns: 1fr 400px; gap: 30px;">
+                <!-- Unknown Questions -->
+                <div class="admin-card">
+                    <h2><i class="fas fa-question-circle"></i> Unknown Inquiries</h2>
+                    <p style="color: #94a3b8; margin-bottom: 20px; font-size: 0.9rem;">The bot couldn't answer these.
+                        Provide training data to improve.</p>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Inquiry</th>
+                                    <th>Date Flagged</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for q in questions %}
+                                <tr>
+                                    <td>#{{ q[0] }}</td>
+                                    <td style="font-weight: 500;">{{ q[1] }}</td>
+                                    <td style="color: #94a3b8; font-size: 0.85rem;">{{ q[2] }}</td>
+                                    <td><span class="badge"
+                                            style="background: rgba(239, 68, 68, 0.1); color: #ef4444; padding: 4px 10px; border-radius: 6px; font-size: 0.75rem;">Pending</span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Training Form -->
+                <div class="admin-card">
+                    <h2><i class="fas fa-graduation-cap"></i> Provide Answer</h2>
+                    <form action="/add_answer" method="POST" class="admin-form">
+                        <div class="full">
+                            <label
+                                style="display: block; margin-bottom: 10px; color: #94a3b8; font-size: 0.9rem;">Target
+                                Question</label>
+                            <input type="text" name="question" placeholder="Copy the question here" required>
+                        </div>
+                        <div class="full">
+                            <label style="display: block; margin-bottom: 10px; color: #94a3b8; font-size: 0.9rem;">AI
+                                Response Content</label>
+                            <textarea name="answer" placeholder="Enter the professional answer..." rows="8"
+                                required></textarea>
+                        </div>
+                        <button type="submit"><i class="fas fa-bolt"></i> Execute Training</button>
+                    </form>
+
+                    <div
+                        style="margin-top: 30px; padding: 20px; background: rgba(99, 102, 241, 0.05); border-radius: 15px; border: 1px dashed var(--glass-border);">
+                        <h4 style="margin-bottom: 10px; color: var(--primary-light);"><i class="fas fa-info-circle"></i>
+                            Pro Tip</h4>
+                        <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.4;">Provide clear, accurate
+                            educational data. The AI will prioritize these manual answers over generic models.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        if (performance.navigation.type === 1) {
+            window.location.href = "/admin/logout";
+        }
+    </script>
+</body>
+
+</html>
